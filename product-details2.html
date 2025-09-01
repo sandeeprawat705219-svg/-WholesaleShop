@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formal Shirt — Savitri Wholesale</title>
+  <style>
+    body{font-family:Inter,system-ui,Arial;margin:0;background:#f7fafc;color:#111}
+    .container{max-width:1100px;margin:28px auto;padding:18px}
+    .product{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#fff;padding:20px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.08)}
+    
+    /* Main Image Section */
+    .image-container{position:relative;overflow:hidden;border-radius:10px}
+    .main-image{width:100%;height:400px;object-fit:cover;cursor:zoom-in;transition:transform 0.3s ease}
+    .thumbnails{display:flex;gap:10px;margin-top:10px}
+    .thumbnails img{width:70px;height:70px;object-fit:cover;cursor:pointer;border-radius:6px;border:2px solid transparent}
+    .thumbnails img.active{border:2px solid #0ea5e9}
+    .arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:10px;border-radius:50%;cursor:pointer}
+    .arrow.left{left:10px}
+    .arrow.right{right:10px}
+    
+    /* Text Section */
+    h1{margin:0 0 8px}
+    .price{margin:8px 0}
+    .original-price{text-decoration:line-through;color:#888;margin-right:10px}
+    .discounted-price{color:#e91e63;font-weight:700;font-size:20px}
+    .muted{font-size:13px;color:#6b7280}
+    
+    /* Buttons */
+    .order-btn, .btn, .wishlist-btn {
+      display:inline-block;
+      margin-top:10px;
+      padding:8px 14px;
+      border-radius:8px;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+    }
+    .order-btn{background:#0ea5e9;color:#fff}
+    .btn{background:#16a34a;color:#fff}
+    .wishlist-btn{background:#e91e63;color:#fff;border:none}
+    .wishlist-btn.added{background:#4caf50}
+    
+    /* Offer Box */
+    .shirt-offer{border:2px solid #111;padding:10px;max-width:300px;background:#f9f9f9;text-align:center;margin-top:12px;border-radius:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="SMWS.html" style="color:#0ea5e9;text-decoration:none">← Back to Shop</a>
+    
+    <div class="product">
+      <!-- Image Section -->
+      <div class="image-container">
+        <img id="mainImage" src="Images/img44.webp" class="main-image" alt="Formal Shirt">
+        <button class="arrow left" onclick="prevImage()">❮</button>
+        <button class="arrow right" onclick="nextImage()">❯</button>
+        <div class="thumbnails">
+          <img src="Images/img44.webp" class="active" onclick="changeImage(this)">
+          <img src="Images/img45.webp" onclick="changeImage(this)">
+          <img src="Images/img46.webp" onclick="changeImage(this)">
+		   <img src="Images/img48.webp" onclick="changeImage(this)">
+        </div>
+      </div>
+      
+      <!-- Details Section -->
+      <div>
+        <h1>Plain Shirt — Regular</h1>
+        <p>Men's Solid Slim Fit Shirt</p>
+        
+        <div class="price">
+          <span class="original-price">₹1499</span>
+          <span class="discounted-price">₹599</span>
+        </div>
+        <p class="muted">MRP Of All Taxes Excluded</p>
+        
+        <button class="wishlist-btn" id="wishlistButton">Add to Wishlist</button>
+        
+        <div class="shirt-offer">
+          <p>Get this premium cotton shirt at <strong>60% off</strong>! Available in all sizes.</p>
+        </div>
+        <p>Classic plain shirt in comfortable fabric. Suitable for daily wear and bulk retail. Durable stitching and consistent sizing.</p>
+        <p><strong>Sizes:</strong> 30, 32, 34</p>
+        <p><strong>Category:</strong> Shirt</p>
+        
+        <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Buy Now</a>
+        <a class="btn" href="https://wa.me/916394794212?text=Hello%20Savitri%20Wholesale,%20I%20want%20to%20order%20Formal%20Cotton%20Shirt" target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Image Slider
+    const mainImage = document.getElementById("mainImage");
+    const thumbnails = document.querySelectorAll(".thumbnails img");
+    let currentIndex = 0;
+    
+    function changeImage(el){
+      mainImage.src = el.src;
+      thumbnails.forEach(img => img.classList.remove("active"));
+      el.classList.add("active");
+      currentIndex = [...thumbnails].indexOf(el);
+    }
+    
+    function prevImage(){
+      currentIndex = (currentIndex - 1 + thumbnails.length) % thumbnails.length;
+      changeImage(thumbnails[currentIndex]);
+    }
+    function nextImage(){
+      currentIndex = (currentIndex + 1) % thumbnails.length;
+      changeImage(thumbnails[currentIndex]);
+    }
+    
+    // Wishlist
+    const wishlistButton = document.getElementById('wishlistButton');
+    wishlistButton.addEventListener('click', () => {
+      wishlistButton.classList.toggle('added');
+      wishlistButton.textContent = wishlistButton.classList.contains('added') ? 'Added to Wishlist' : 'Add to Wishlist';
+    });
+    
+    // Zoom Effect
+    mainImage.addEventListener("mousemove", function(e){
+      const { left, top, width, height } = mainImage.getBoundingClientRect();
+      const x = ((e.pageX - left) / width) * 100;
+      const y = ((e.pageY - top) / height) * 100;
+      mainImage.style.transformOrigin = `${x}% ${y}%`;
+      mainImage.style.transform = "scale(2)";
+    });
+    mainImage.addEventListener("mouseleave", function(){
+      mainImage.style.transform = "scale(1)";
+    });
+  </script>
+</body>
+</html>

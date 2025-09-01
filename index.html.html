@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savitri Wholesale Men's Wear</title>
+  <style>
+   body { font-family: Arial, sans-serif; background:#f9fafb; margin:0; padding:0; }
+  .container { max-width:1200px; margin:20 auto; padding:20px; }
+  h1 { text-align:center; padding:20px; color:#0f172a; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+  .card { background:#fff; border-radius:14px; box-shadow:0 6px 18px rgba(0,0,0,0.08); overflow:hidden; transition:0.2s; }
+  .card:hover { transform:scale(1.03); }
+  .card img { width:100%; height:260px; object-fit:cover; display:block; }
+  .card-body { padding:12px; text-align:center; }
+  .card-body h3 { margin:10px 0 6px; font-size:16px; }
+  .price { color:#0ea5e9; font-weight:bold; margin-bottom:6px; }
+  .meta { font-size:14px; color:#6b7280; margin-bottom:8px; }
+  .order-btn { display:inline-block; margin-top:10px; padding:6px 12px; background:#0ea5e9; color:#fff; border-radius:8px; text-decoration:none; font-weight:700; }
+  .order-btn:hover { background:#0284c7; }
+ 
+	:root {
+  --accent: #0ea5e9;
+  --card: #fff;
+  --muted: #6b7280;
+  --container: 1200px;
+}
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #fce4ec);
+      color: #0f172a;
+    }
+    a { color: inherit; text-decoration: none; transition: 0.2s; }
+    a:hover { color: var(--accent); }
+
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 16px; }
+
+   
+/* Header */
+header {
+  background: #0f172a;
+  color: #fff;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+}
+header nav a {
+  color: #fff;
+  margin: 10px ;
+  text-decoration: none;
+}
+    .nav { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  padding: 10px 0; 
+}
+nav {
+  margin-left: 550px;
+}
+    .brand { font-weight: 800; font-size: 20px; letter-spacing: 0.4px; }
+    .brand span { color: var(--accent); }
+    nav a { margin-left: 14px; font-weight: 600; }
+    nav a:hover { color: var(--accent); }
+	
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #f8fafc, #ffffff);
+      padding: 56px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 420px;
+      gap: 28px; align-items: center;
+    }
+    .hero h1 { font-size: 36px; margin: 0 0 10px; }
+    .hero p { margin: 0 0 18px; color: var(--muted); }
+    .cta {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(14,165,233,0.3);
+    }
+    .cta:hover { background: #0284c7; }
+
+    .hero-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+      border: 1px solid rgba(15,23,42,0.05);
+    }
+
+    /* Categories */
+    .cats { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
+    .cat {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      font-weight: 600;
+      color: var(--muted);
+      transition: 0.2s;
+    }
+    .cat:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+   /* Products */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+.products div {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.products img {
+  width: 100%; border-radius: 8px;
+}
+.products button {
+  margin: 5px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #0f172a; color: #fff;
+}
+.products button:hover { background: #1e293b; }
+
+/* Modals */
+.modal {
+  display: none; position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center; align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #fff; padding: 20px;
+  border-radius: 12px; width: 90%; max-width: 400px;
+  text-align: center; position: relative;
+}
+.close-btn {
+  position: absolute; top: 10px; right: 15px;
+  font-size: 22px; cursor: pointer;
+}
+
+    /* Footer */
+    footer {
+      border-top: 1px solid #f1f5f9;
+      padding: 22px 0;
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+	
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      width: 56px;
+      height: 56px;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25D366;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 100;
+      transition: transform 0.3s ease;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background-color: #20b358;
+    }
+    .whatsapp-float img {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* Responsive */
+    @media(max-width:980px){
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media(max-width:560px){
+      nav a { display: none; }
+      .grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 26px; }
+    }
+
+    /* Utility */
+    .muted { color: var(--muted); }
+    .badge {
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#111;
+      color:#fff;
+      font-size:12px;
+    }
+	
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Savitri <span>Wholesale</span> Men's Wear</div>
+      <nav>
+        <a href="#">Home</a>
+	    <a href="#products">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+    </div>
+  </header>
+  
+ 
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Premium men's wear — wholesale prices</h1>
+        <p>Shirts • Jeans • Suits • Ethnic • Accessories. Curated for retailers and bulk buyers. Clean fits, reliable stock, fast dispatch.</p>
+        <a href="product-category.html">
+		<a class="cta" href="product-category.html">Browse Collection</a>
+		</a>
+        <div class="cats" style="margin-top:20px">
+          <a href="Images/Casual Shirt.webp"><span class="cat">Casual</span></a>
+          <a href="Images/Formal Shirt.webp"><span class="cat">Formal</span></a>
+          <a href="Images/Printed Shirt.webp"><span class="cat">Printed</span></a>
+          <a href="Images/Denim Shirt.webp"><span class="cat">Denim</span></a>
+          <a href="Images/Linen Shirt.webp"><span class="cat">Linen</span></a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted)">
+          <strong>Wholesale Enquiry:</strong> ‪+91 6394794212‬ • <span class="muted">info@savitriwholesale.com</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="flex:1">
+            <div style="font-weight:800">Today's Highlight</div>
+            <div class="muted" style="margin-top:6px">Classic cotton shirts — box of 10</div>
+            <div style="margin-top:12px;font-size:18px;font-weight:800">₹ 3,499.00
+              <span style="font-size:13px;font-weight:600;color:var(--muted)">/ box</span>
+            </div>
+            <div style="margin-top:12px">
+              <a class="btn" href="#products" style="padding:8px 12px;border-radius:10px;border:1px solid #e6f6ff;background:#f8feff;font-weight:700;color:var(--accent)">Order Now</a>
+            </div>
+          </div>
+          <div style="width:120px">
+            <img src="Images/img6.jpeg" alt="Formal cotton Shirt" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <main class="container" id="products" style="padding:28px 0">
+    <h2 style="margin-bottom:12px">Featured Products</h2>
+    <p class="muted" style="margin-top:0;margin-bottom:18px">Select sizes and request a wholesale quote. These are sample listings — replace with your real inventory.</p>
+
+    <div class="grid">
+      <!-- Product Card 1 -->
+      <article class="card">
+	  <a href="product-details1.html">
+        <div class="card-figure">
+          <img src="Images/img2.jpg" alt="Formal cotton Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Formal Cotton Shirt</h3>
+           <title>Discounted Price</title>
+  <style>
+    .original-price {
+      color: #999;
+      text-decoration: line-through;
+      margin-right: 10px;
+    }
+
+    .discounted-price {
+      color:black;
+      font-weight: bold;
+      font-size: 1.0em;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <span class="original-price">₹749.00</span>
+    <span class="discounted-price">₹350.00</span>
+  </p>
+          <div class="meta">Sizes: M, L, XL • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+		
+      </article>
+
+      <!-- Product Card 2 -->
+      <article class="card">
+	  <a href="product-details2.html">
+        <div class="card-figure">
+          <img src="Images/img44.webp" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Plain Shirt — Regular</h3>
+          <title>Discounted Price</title>
+  <style>
+    .original-price {
+      color: #999;
+      text-decoration: line-through;
+      margin-right: 10px;
+    }
+
+    .discounted-price {
+      color:black;
+      font-weight: bold;
+      font-size: 1.0em;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <span class="original-price">₹1499</span>
+    <span class="discounted-price">₹599</span>
+  </p>
+          <div class="meta">Sizes: 30, 32, 34 • Category: Shirt</div>
+		  <a href="order-now.html?product=Plainl%20Shirt%-Regular" class="order-btn">Order Now
+		  
+        </div></a>
+      </article></a>
+
+      <!-- Product Card 3 -->
+      <article class="card">
+	  <a href="product-details3.html">
+        <div class="card-figure">
+          <img src="Images/img40.webp" alt="Formal Shirts — Three Piece">
+        </div>
+        <div class="card-body">
+          <h3>Formal Shirts — Three Piece</h3>
+          <title>Discounted Price</title>
+  <style>
+    .original-price {
+      color: #999;
+      text-decoration: line-through;
+      margin-right: 10px;
+    }
+
+    .discounted-price {
+      color:black;
+      font-weight: bold;
+      font-size: 1.0em;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <span class="original-price">₹2499</span>
+    <span class="discounted-price">₹899</span>
+  </p>
+          <div class="meta">Sizes: 38, 40, 42 • Category: Shirt</div>
+		   <div class="meta">Accessories • Multiple colors</div>
+		   <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article></a>
+      <!-- Product Card 4 -->
+     <article class="card">
+	 <a href="product-details4.html">
+        <div class="card-figure">
+          <img src="Images/img4.webp" alt="Casual Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Casual Shirt</h3>
+          <title>Discounted Price</title>
+  <style>
+    .original-price {
+      color: #999;
+      text-decoration: line-through;
+      margin-right: 10px;
+    }
+
+    .discounted-price {
+      color:black;
+      font-weight: bold;
+      font-size: 1.0em;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <span class="original-price">₹799.00</span>
+    <span class="discounted-price">₹349.00</span>
+  </p>
+          <div class="meta">Sizes: M, L, XL • Category: Ethnic</div>
+		   <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+    
+      </article></a>
+
+      <!-- Product Card 5 -->
+      <article class="card">
+	  <a href="product-details5.html">
+        <div class="card-figure">
+          <img src="Images/img8.webp" alt="Fred Vendor Perry Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Fred Vendor Perry Shirt</h3>
+		   <title>Discounted Price</title>
+  <style>
+    .original-price {
+      color: #999;
+      text-decoration: line-through;
+      margin-right: 10px;
+    }
+
+    .discounted-price {
+      color:black;
+      font-weight: bold;
+      font-size: 1.0em;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <span class="original-price">₹799</span>
+    <span class="discounted-price">₹499</span>
+  </p>
+          <div class="meta">Accessories • Multiple colors</div></a>
+		   <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+       
+      </article></a>
+
+      <!-- Product Card 6 -->
+      <article class="card">
+	  <a href="product-details6.html">
+        <div class="card-figure">
+          <img src="Images/img9.jpg" alt="Classic Comfort Cotton">
+        </div>
+        <div class="card-body">
+          <h3>Classic Comfort Cotton</h3>
+		   <title>Discounted Price</title>
+  <style>
+    .original-price {
+      color: #999;
+      text-decoration: line-through;
+      margin-right: 10px;
+    }
+
+    .discounted-price {
+      color:black;
+      font-weight: bold;
+      font-size: 1.0em;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <span class="original-price">₹699</span>
+    <span class="discounted-price">₹399</span>
+  </p>
+          <div class="meta">Sizes: M, L, XL • Category: Shirt</div>
+		   <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+		</article></a>
+		 <!-- Product Card 7 -->
+      <article class="card">
+	  <a href="product-details7.html">
+        <div class="card-figure">
+          <img src="Images/img25.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Plain Shirt — Regular</h3>
+		   <title>Discounted Price</title>
+  <style>
+    .original-price {
+      color: #999;
+      text-decoration: line-through;
+      margin-right: 10px;
+    }
+
+    .discounted-price {
+      color:black;
+      font-weight: bold;
+      font-size: 1.0em;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <span class="original-price">₹1399</span>
+    <span class="discounted-price">₹899</span>
+  </p>
+         
+          <div class="meta">Sizes: 30, 32, 34 • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article></a>
+	   <!-- Product Card 8 -->
+      <article class="card">
+	  <a href="product-details8.html">
+        <div class="card-figure">
+          <img src="Images/img12.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Checke Shirt — Casual</h3>
+		   <title>Discounted Price</title>
+  <style>
+    .original-price {
+      color: #999;
+      text-decoration: line-through;
+      margin-right: 10px;
+    }
+
+    .discounted-price {
+      color:black;
+      font-weight: bold;
+      font-size: 1.0em;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <span class="original-price">₹1599</span>
+    <span class="discounted-price">₹799</span>
+  </p>
+      
+          <div class="meta">Sizes: L,XL,XXL • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+		  
+        </div></a>
+      </article></a>
+	   <!-- Product Card 9 -->
+      <article class="card">
+	  <a href="product-details9.html">
+        <div class="card-figure">
+          <img src="Images/img11.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Printed Shirt — Regular</h3>
+		   <title>Discounted Price</title>
+  <style>
+    .original-price {
+      color: #999;
+      text-decoration: line-through;
+      margin-right: 10px;
+    }
+
+    .discounted-price {
+      color:black;
+      font-weight: bold;
+      font-size: 1.0em;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <span class="original-price">₹1499</span>
+    <span class="discounted-price">₹599</span>
+  </p>
+         
+          <div class="meta">Sizes:L,XL,XXL XXXL • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article></a>
+	   <!-- Product Card 10 -->
+      <article class="card">
+	  <a href="product-details10.html">
+        <div class="card-figure">
+          <img src="Images/img24.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Casual Shirt — Regular</h3>
+		   <title>Discounted Price</title>
+  <style>
+    .original-price {
+      color: #999;
+      text-decoration: line-through;
+      margin-right: 10px;
+    }
+
+    .discounted-price {
+      color:black;
+      font-weight: bold;
+      font-size: 1.0em;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <span class="original-price">₹1299</span>
+    <span class="discounted-price">₹499</span>
+  </p>
+
+          <div class="meta">Sizes: 30, 32, 34 • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article></a>
+	   <!-- Product Card 11 -->
+      <article class="card">
+	  <a href="product-details11.html">
+        <div class="card-figure">
+          <img src="Images/img17.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Plain Shirt </h3>
+          <div class="price">₹699</div>
+          <div class="meta">Sizes: 30, 32, 34 • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article></a>
+	   <!-- Product Card 12 -->
+      <article class="card">
+	  <a href="product-details12.html">
+        <div class="card-figure">
+          <img src="Images/img13.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Printed Shirt — Regular</h3>
+          <div class="price">₹ 299</div>
+          <div class="meta">Sizes: 30, 32, 34 • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article></a>
+	   <!-- Product Card 13 -->
+      <article class="card">
+	  <a href="product-details13.html">
+        <div class="card-figure">
+          <img src="Images/img14.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Plain Shirt — Regular</h3>
+          <div class="price">₹ 399</div>
+          <div class="meta">Sizes: 30, 32, 34 • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article></a>
+	   <!-- Product Card 14 -->
+      <article class="card">
+	  <a href="product-details14.html">
+        <div class="card-figure">
+          <img src="Images/img15.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Formal Shirt </h3>
+          <div class="price">₹ 599</div>
+          <div class="meta">Sizes: XL,XXL,XXXL• Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article></a>
+	   <!-- Product Card 16 -->
+      <article class="card">
+	  <a href="product-details15.html">
+        <div class="card-figure">
+          <img src="Images/img16.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Plain Shirt — Party were</h3>
+          <div class="price">₹ 899</div>
+          <div class="meta">Sizes: L,XL,XXL • Category: Shirt</div>
+		  <div class="meta">Accessories • Multiple colors</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article></a>
+	   <!-- Product Card 17 -->
+      <article class="card">
+	  <a href="product-details16.html">
+        <div class="card-figure">
+          <img src="Images/img17.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Plain Shirt — Premium</h3>
+          <div class="price">₹ 999</div>
+          <div class="meta">Sizes: 30, 32, 34 • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+		 
+        </div></a>
+      </article></a>
+	   <!-- Product Card 18 -->
+      <article class="card">
+	  <a href="product-details17.html">
+        <div class="card-figure">
+          <img src="Images/img18.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Plain Shirt — Premium</h3>
+          <div class="price">₹ 799</div>
+          <div class="meta">Sizes: 30, 32, 34 • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article></a>
+	   <!-- Product Card 19 -->
+      <article class="card">
+	  <a href="product-details18.html">
+        <div class="card-figure">
+          <img src="Images/img19.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Plain Shirt — Formal</h3>
+          <div class="price">₹ 499</div>
+          <div class="meta">Sizes: 30, 32, 34 • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article></a>
+	   <!-- Product Card 20 -->
+      <article class="card">
+	  <a href="product-details19.html">
+        <div class="card-figure">
+          <img src="Images/img20.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Plain Shirt — cotton</h3>
+          <div class="price">₹ 449</div>
+          <div class="meta">Sizes: 30, 32, 34 • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article>
+	   <!-- Product Card 21 -->
+      <article class="card">
+	  <a href="product-details20.html">
+        <div class="card-figure">
+          <img src="Images/img21.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Plain Shirt — Party were</h3>
+          <div class="price">₹ 459</div>
+          <div class="meta">Sizes: 30, 32, 34 • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article></a>
+	  <!-- Product Card 22 -->
+      <article class="card">
+	  <a href="product-details21.html">
+        <div class="card-figure">
+          <img src="Images/img23.jpeg" alt="Plane Shirt">
+        </div>
+        <div class="card-body">
+          <h3>Plain Shirt — Regular</h3>
+          <div class="price">₹ 749</div>
+          <div class="meta">Sizes: 30, 32, 34 • Category: Shirt</div>
+		  <a href="order-now.html?product=Formal%20Cotton%20Shirt" class="order-btn">Order Now
+        </div></a>
+      </article></a>
+    </div>
+	 <!-- Servises -->
+  <main class="container" id="products" style="padding:28px 0">
+    <h2 style="margin-bottom:12px">Servises</h2>
+    <p class="muted" style="margin-top:0;margin-bottom:18px">Cheaper than the cheapest — all types of high-quality shirts available at wholesale prices..</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- About -->
+    <section id="about" style="margin-top:36px;padding-top:8px">
+      <h2>About Savitri Wholesale</h2>
+      <p class="muted">We supply premium men's wear at wholesale rates to retailers across India. Quality fabrics, consistent sizing, and reliable delivery. Visit our market store or place bulk orders through the contact details below.</p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="margin-top:24px;padding-top:8px">
+      <h2>Contact</h2>
+      <p class="muted">Phone: +91 6394794212 • Email: info@savitriwholesale.com</p>
+      <p class="muted">Address: Ruimandi, Nawab Sahab Ka Fatak, Ghazipur</p>
+    </section>
+	</main>
+	<!-- About Our  Product -->
+	<section id="About Our Product" style="margin-top:24px;padding-top:8px">
+    <h2>About Our Product</h2>
+    <p class="muted">
+	  Our product is built with passion and precision to solve real-world problems. 
+      We believe in simplicity, performance, and user-centric design. Whether you're 
+      a startup or an enterprise, our solution adapts to your needs and scales with your growth.
+    </p>
+    <p class="muted">
+      Founded by a team of innovators, we are committed to continuous improvement, 
+      transparency, and delivering value to our customers. Join us on our journey 
+      to redefine what's possible.
+    </p>
+	</section>
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© <span id="year"></span> Savitri Wholesale Men's Wear</div>
+        <div class="muted">Made with care • Wholesale orders welcome</div>
+      </div>
+    </div>
+  </footer>
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/916394794212?text=Hello%20Savitri%20Wholesale%2C%20I%20want%20to%20know%20more%20about%20your%20products" 
+     class="whatsapp-float" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Now - Savitri Wholesale</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  margin: 0; padding: 0;
+}
+.container {
+  max-width: 450px;
+  margin: 20px auto;
+  background: #fff;
+  padding: 12px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+h1 {
+  text-align: center;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+label {
+  display: block;
+  margin-top: 8px;
+  font-weight: 600;
+  color: #0f172a;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+textarea { resize: vertical; }
+
+button {
+  margin-top: 15px;
+  background-color: #6366f1;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover { background-color: #4f46e5; }
+
+#cart {
+  margin-top: 20px;
+  padding: 10px;
+  background: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+#cart h2 {
+  margin-bottom: 8px;
+  color: #0f172a;
+}
+.cart-item {
+  background: #fff;
+  padding: 6px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.cart-item button {
+  background: #ef4444;
+  margin-left: 10px;
+  font-size: 10px;
+  padding: 6px 10px;
+}
+.cart-item button:hover {
+  background: #dc2626;
+}
+.total {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #0f172a;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🛍️ Order Now</h1>
+
+  <!-- Product Form -->
+  <form id="orderForm">
+    <label for="product">Product</label>
+    <select id="product" required>
+      <option value="">Select Product</option>
+      <option value="Formal Cotton Shirt">Formal Cotton Shirt - ₹500</option>
+      <option value="Plain Shirt">Plain Shirt - ₹400</option>
+      <option value="Formal Shirts Three Piece">Formal Shirts (3 pcs) - ₹1200</option>
+      <option value="Casual Shirt">Casual Shirt - ₹450</option>
+    </select>
+
+    <label for="quantity">Quantity</label>
+    <input type="number" id="quantity" min="1" placeholder="Enter quantity" required>
+
+    <button type="button" onclick="addToCart()">➕ Add to Cart</button>
+  </form>
+
+  <!-- Cart Section -->
+  <div id="cart">
+    <h2>🛒 Your Cart</h2>
+    <div id="cartItems"></div>
+    <div id="totalBill" class="total"></div>
+  </div>
+
+  <!-- Customer Details -->
+  <div id="customerDetails">
+    <h2>👤 Customer Details</h2>
+    <label for="name">Full Name</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <label for="phone">Phone Number</label>
+    <input type="text" id="phone" placeholder="Enter your phone" required>
+
+    <label for="address">Address</label>
+    <textarea id="address" rows="3" placeholder="Enter your address"></textarea>
+  </div>
+
+  <!-- Place Order -->
+  <button onclick="placeOrder()">✅ Place Order via WhatsApp</button>
+</div>
+
+<script>
+let cart = [];
+
+// Product price list
+const prices = {
+  "Formal Cotton Shirt": 500,
+  "Plain Shirt": 400,
+  "Formal Shirts Three Piece": 1200,
+  "Casual Shirt": 450
+};
+
+// Add to Cart
+function addToCart(){
+  const product = document.getElementById('product').value;
+  const quantity = parseInt(document.getElementById('quantity').value);
+
+  if(product && quantity > 0){
+    const price = prices[product];
+    const total = price * quantity;
+    cart.push({product, quantity, price, total});
+    displayCart();
+    document.getElementById('orderForm').reset();
+  } else {
+    alert("Please select a product and quantity!");
+  }
+}
+
+// Display Cart
+function displayCart(){
+  const cartItems = document.getElementById('cartItems');
+  const totalBill = document.getElementById('totalBill');
+  cartItems.innerHTML = "";
+  let grandTotal = 0;
+
+  cart.forEach((item, index) => {
+    grandTotal += item.total;
+    cartItems.innerHTML += `<div class="cart-item">
+      <b>${item.product}</b> - Qty: ${item.quantity} × ₹${item.price} = <b>₹${item.total}</b>
+      <button onclick="removeItem(${index})">❌ Remove</button>
+    </div>`;
+  });
+
+  totalBill.innerHTML = `Total Bill: ₹${grandTotal}`;
+}
+
+// Remove Item
+function removeItem(index){
+  cart.splice(index, 1);
+  displayCart();
+}
+
+// Place Order
+function placeOrder(){
+  if(cart.length === 0){
+    alert("Your cart is empty!");
+    return;
+  }
+
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const address = document.getElementById("address").value.trim();
+
+  if(!name || !phone || !address){
+    alert("Please fill all customer details!");
+    return;
+  }
+
+  let orderText = `Hello Savitri Wholesale,%0A I want to place an order:%0A%0A`;
+  let grandTotal = 0;
+
+  cart.forEach(item => {
+    orderText += `• ${item.product} (Qty: ${item.quantity}) = ₹${item.total}%0A`;
+    grandTotal += item.total;
+  });
+
+  orderText += `%0A💰 Total Bill: ₹${grandTotal}`;
+  orderText += `%0A%0A👤 Name: ${name}%0A📞 Phone: ${phone}%0A🏠 Address: ${address}`;
+
+  const waLink = `https://wa.me/916394794212?text=${orderText}`;
+  window.open(waLink, '_blank');
+}
+</script>
+
+</body>
+</html>
